@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vidyora - Videos, Courses & Jobs App</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; text-align: center; background: #f0f4f8; padding: 40px 20px; margin: 0; }
+    .card { max-width: 400px; margin: auto; background: #ffffff; padding: 35px 25px; border-radius: 24px; box-shadow: 0 12px 30px rgba(0,0,0,0.08); }
+    img { width: 105px; height: 105px; border-radius: 24px; margin-bottom: 15px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+    h1 { margin: 10px 0 6px; color: #111827; font-size: 28px; }
+    .tag { display: inline-block; background: #e0f2fe; color: #0369a1; font-size: 12px; font-weight: bold; padding: 4px 12px; border-radius: 20px; margin-bottom: 15px; }
+    p { color: #4b5563; font-size: 15px; line-height: 1.5; margin-bottom: 28px; }
+    .btn { display: block; background: #2563eb; color: #ffffff; text-decoration: none; padding: 16px 24px; border-radius: 14px; font-size: 18px; font-weight: bold; box-shadow: 0 6px 15px rgba(37,99,235,0.3); }
+    .btn:active { background: #1d4ed8; }
+    .note { margin-top: 18px; font-size: 12px; color: #6b7280; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <img src="icon.png" alt="Vidyora Logo">
+    <h1>Vidyora</h1>
+    <div class="tag">Official Android App • v1.0</div>
+    <p>वीडियो, ऑनलाइन कोर्सेज और जॉब्स—सब कुछ एक ही सुरक्षित ऐप में।</p>
+    <a class="btn" id="dlBtn" href="#">⬇ Download App</a>
+    <div class="note">100% Safe & Verified Release APK</div>
+  </div>
+  <script>
+    const u = "https://github.com/thevidyora-ui/";
+    const r = "vidyora-download/releases/download/v1.0/Vidyora-Release.apk";
+    document.getElementById("dlBtn").href = u + r;
+  </script>
+</body>
+</html>
