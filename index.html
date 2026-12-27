@@ -38,7 +38,47 @@
       border-radius: 20px;
     }
     h1 { margin: 10px 0 6px; color: #111827; font-size: 28px; }
-    p { color: #4b5563; font-size: 15px; line-height: 1.5; margin-bottom: 24px; }
+    p { color: #4b5563; font-size: 15px; line-height: 1.5; margin-bottom: 18px; }
+
+    /* Google Play Store Stats Bar (Size, Rating, Age) */
+    .play-stats {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      margin: 0 auto 22px;
+      padding: 10px 0;
+      border-top: 1px solid #f3f4f6;
+      border-bottom: 1px solid #f3f4f6;
+    }
+    .stat-item {
+      flex: 1;
+      text-align: center;
+    }
+    .stat-divider {
+      width: 1px;
+      height: 26px;
+      background: #e5e7eb;
+    }
+    .stat-val {
+      font-size: 15px;
+      font-weight: bold;
+      color: #111827;
+    }
+    .stat-lbl {
+      font-size: 11px;
+      color: #6b7280;
+      margin-top: 2px;
+    }
+    .age-badge {
+      display: inline-block;
+      border: 1.5px solid #111827;
+      font-size: 11px;
+      font-weight: bold;
+      padding: 1px 5px;
+      border-radius: 3px;
+      line-height: 1.2;
+    }
+
     .btn {
       display: block;
       background: #2563eb;
@@ -169,7 +209,26 @@
     <h1>Vidyora</h1>
     <div class="tag">Official Android App • v1.1</div>
     <p>वीडियो, ऑनलाइन कोर्सेज और जॉब्स—सब कुछ एक ही सुरक्षित ऐप में।</p>
-    <a class="btn" id="dlBtn" href="#">Download App</a>
+
+    <!-- Play Store Style Info Row -->
+    <div class="play-stats">
+      <div class="stat-item">
+        <div class="stat-val">4.8 ★</div>
+        <div class="stat-lbl">Verified App</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <div class="stat-val">3.8 MB</div>
+        <div class="stat-lbl">Download Size</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <div class="stat-val"><span class="age-badge">3+</span></div>
+        <div class="stat-lbl">Rated for 3+</div>
+      </div>
+    </div>
+
+    <a class="btn" id="dlBtn" href="#">Download App (3.8 MB)</a>
     <div class="note">100% Safe & Verified Release APK</div>
 
     <!-- App Preview 9 Screenshots -->
