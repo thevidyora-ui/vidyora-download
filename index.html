@@ -6,21 +6,122 @@
   <meta name="google-site-verification" content="QTaVGs4fto6iD31cLQ15fG88haQ2Ab2itqdrObbp5Co" />
   <title>Vidyora - Videos, Courses & Jobs App</title>
   <style>
-    body { font-family: system-ui, -apple-system, sans-serif; text-align: center; background: #f0f4f8; padding: 40px 20px; }
-    .card { max-width: 400px; margin: auto; background: #ffffff; padding: 35px 25px; border-radius: 24px; box-shadow: 0 12px 30px rgba(0,0,0,0.08); }
-    .app-logo { width: 105px; height: 105px; border-radius: 15px; margin-bottom: 15px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
-    .tag { display: inline-block; background: #e0f2fe; color: #0369a1; font-size: 12px; font-weight: bold; padding: 4px 12px; border-radius: 20px; }
+    * { box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      text-align: center;
+      background: #ffffff;
+      margin: 0;
+      padding: 0;
+    }
+    .card {
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 28px 18px 36px;
+    }
+    .app-logo {
+      width: 96px;
+      height: 96px;
+      border-radius: 20px;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    .tag {
+      display: inline-block;
+      background: #e0f2fe;
+      color: #0369a1;
+      font-size: 12px;
+      font-weight: bold;
+      padding: 4px 12px;
+      border-radius: 20px;
+    }
     h1 { margin: 10px 0 6px; color: #111827; font-size: 28px; }
-    p { color: #4b5563; font-size: 15px; line-height: 1.5; margin-bottom: 28px; }
-    .btn { display: block; background: #2563eb; color: #ffffff; text-decoration: none; font-weight: bold; padding: 16px 24px; border-radius: 14px; font-size: 16px; }
+    p { color: #4b5563; font-size: 15px; line-height: 1.5; margin-bottom: 24px; }
+    .btn {
+      display: block;
+      background: #2563eb;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: bold;
+      padding: 15px 24px;
+      border-radius: 14px;
+      font-size: 16px;
+    }
     .btn:active { background: #1d4ed8; }
-    .note { margin-top: 18px; font-size: 12px; color: #6b7280; }
+    .note { margin-top: 14px; font-size: 12px; color: #6b7280; }
 
     /* Google Play Store Style Preview Section */
-    .preview-box { text-align: left; border-top: 1px solid #e5e7eb; padding-top: 20px; margin-top: 24px; }
-    .preview-title { font-size: 15px; font-weight: bold; color: #111827; margin-bottom: 12px; }
-    .screenshots-scroll { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 10px; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; }
-    .screenshots-scroll img { width: 155px; height: 290px; object-fit: cover; border-radius: 12px; border: 1px solid #e5e7eb; flex-shrink: 0; scroll-snap-align: start; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+    .preview-box {
+      text-align: left;
+      border-top: 1px solid #e5e7eb;
+      padding-top: 20px;
+      margin-top: 24px;
+    }
+    .preview-title {
+      font-size: 16px;
+      font-weight: bold;
+      color: #111827;
+      margin-bottom: 4px;
+    }
+    .preview-hint {
+      font-size: 12px;
+      color: #6b7280;
+      margin-bottom: 14px;
+    }
+    .screenshots-scroll {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+    }
+    .screenshots-scroll img {
+      width: 165px;
+      height: 310px;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 1px solid #e5e7eb;
+      flex-shrink: 0;
+      scroll-snap-align: start;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      cursor: pointer;
+    }
+
+    /* Full Screen Image Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 9999;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.92);
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+    }
+    .modal img {
+      max-width: 100%;
+      max-height: 90vh;
+      border-radius: 14px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+    }
+    .close-btn {
+      position: fixed;
+      top: 16px;
+      right: 20px;
+      color: #ffffff;
+      font-size: 28px;
+      font-weight: bold;
+      background: rgba(255,255,255,0.15);
+      width: 40px;
+      height: 40px;
+      line-height: 38px;
+      border-radius: 50%;
+      text-align: center;
+      cursor: pointer;
+    }
   </style>
 </head>
 <body>
@@ -35,24 +136,39 @@
     <!-- App Preview 9 Screenshots -->
     <div class="preview-box">
       <div class="preview-title">App Preview</div>
+      <div class="preview-hint">बड़ा देखने के लिए किसी भी फोटो पर टैप करें</div>
       <div class="screenshots-scroll">
-        <img src="screenshot1.png" alt="Screenshot 1">
-        <img src="screenshot2.png" alt="Screenshot 2">
-        <img src="screenshot3.png" alt="Screenshot 3">
-        <img src="screenshot4.png" alt="Screenshot 4">
-        <img src="screenshot5.png" alt="Screenshot 5">
-        <img src="screenshot6.png" alt="Screenshot 6">
-        <img src="screenshot7.png" alt="Screenshot 7">
-        <img src="screenshot8.png" alt="Screenshot 8">
-        <img src="screenshot9.png" alt="Screenshot 9">
+        <img src="screenshot1.png" alt="Screenshot 1" onclick="openFull(this.src)">
+        <img src="screenshot2.png" alt="Screenshot 2" onclick="openFull(this.src)">
+        <img src="screenshot3.png" alt="Screenshot 3" onclick="openFull(this.src)">
+        <img src="screenshot4.png" alt="Screenshot 4" onclick="openFull(this.src)">
+        <img src="screenshot5.png" alt="Screenshot 5" onclick="openFull(this.src)">
+        <img src="screenshot6.png" alt="Screenshot 6" onclick="openFull(this.src)">
+        <img src="screenshot7.png" alt="Screenshot 7" onclick="openFull(this.src)">
+        <img src="screenshot8.png" alt="Screenshot 8" onclick="openFull(this.src)">
+        <img src="screenshot9.png" alt="Screenshot 9" onclick="openFull(this.src)">
       </div>
     </div>
+  </div>
+
+  <!-- Full Screen Lightbox -->
+  <div class="modal" id="imgModal" onclick="closeFull()">
+    <div class="close-btn">&times;</div>
+    <img id="fullImg" src="" alt="Full Screen Preview">
   </div>
 
   <script>
     const u = "https://github.com";
     const r = "/thevidyora-ui/vidyora-download/releases/download/v1.1/Vidyora-Release.apk";
     document.getElementById("dlBtn").href = u + r;
+
+    function openFull(src) {
+      document.getElementById("fullImg").src = src;
+      document.getElementById("imgModal").style.display = "flex";
+    }
+    function closeFull() {
+      document.getElementById("imgModal").style.display = "none";
+    }
   </script>
 </body>
 </html>
