@@ -19,7 +19,7 @@
       max-width: 480px;
       margin: 0 auto;
       background: #ffffff;
-      padding: 28px 18px 36px;
+      padding: 28px 18px 40px;
     }
     .app-logo {
       width: 96px;
@@ -40,7 +40,7 @@
     h1 { margin: 10px 0 6px; color: #111827; font-size: 28px; }
     p { color: #4b5563; font-size: 15px; line-height: 1.5; margin-bottom: 18px; }
 
-    /* Google Play Store Stats Bar (Size, Rating, Age) */
+    /* Google Play Store Stats Bar */
     .play-stats {
       display: flex;
       justify-content: space-around;
@@ -50,25 +50,10 @@
       border-top: 1px solid #f3f4f6;
       border-bottom: 1px solid #f3f4f6;
     }
-    .stat-item {
-      flex: 1;
-      text-align: center;
-    }
-    .stat-divider {
-      width: 1px;
-      height: 26px;
-      background: #e5e7eb;
-    }
-    .stat-val {
-      font-size: 15px;
-      font-weight: bold;
-      color: #111827;
-    }
-    .stat-lbl {
-      font-size: 11px;
-      color: #6b7280;
-      margin-top: 2px;
-    }
+    .stat-item { flex: 1; text-align: center; }
+    .stat-divider { width: 1px; height: 26px; background: #e5e7eb; }
+    .stat-val { font-size: 15px; font-weight: bold; color: #111827; }
+    .stat-lbl { font-size: 11px; color: #6b7280; margin-top: 2px; }
     .age-badge {
       display: inline-block;
       border: 1.5px solid #111827;
@@ -92,24 +77,15 @@
     .btn:active { background: #1d4ed8; }
     .note { margin-top: 14px; font-size: 12px; color: #6b7280; }
 
-    /* Google Play Store Style Preview Section */
+    /* App Preview Section */
     .preview-box {
       text-align: left;
       border-top: 1px solid #e5e7eb;
       padding-top: 20px;
       margin-top: 24px;
     }
-    .preview-title {
-      font-size: 16px;
-      font-weight: bold;
-      color: #111827;
-      margin-bottom: 4px;
-    }
-    .preview-hint {
-      font-size: 12px;
-      color: #6b7280;
-      margin-bottom: 14px;
-    }
+    .preview-title { font-size: 16px; font-weight: bold; color: #111827; margin-bottom: 4px; }
+    .preview-hint { font-size: 12px; color: #6b7280; margin-bottom: 14px; }
     .screenshots-scroll {
       display: flex;
       gap: 12px;
@@ -139,7 +115,66 @@
       display: block;
     }
 
-    /* Full Screen Horizontal Scroll Modal (Play Store Style) */
+    /* Rate & Review Section (Google Play Store Style) */
+    .rate-box {
+      text-align: left;
+      border-top: 1px solid #e5e7eb;
+      padding-top: 20px;
+      margin-top: 24px;
+    }
+    .stars-row {
+      display: flex;
+      justify-content: space-between;
+      max-width: 260px;
+      margin: 12px 0 14px;
+      font-size: 32px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .star { color: #d1d5db; transition: color 0.15s; }
+    .star.active { color: #f59e0b; }
+    .review-input {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      font-size: 14px;
+      font-family: inherit;
+      margin-bottom: 10px;
+      outline: none;
+    }
+    .review-input:focus { border-color: #2563eb; }
+    .submit-review-btn {
+      width: 100%;
+      background: #059669;
+      color: #ffffff;
+      border: none;
+      padding: 13px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .submit-review-btn:disabled { background: #9ca3af; }
+    .review-list { margin-top: 18px; }
+    .review-item {
+      background: #f9fafb;
+      border: 1px solid #f3f4f6;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+    .review-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+    .reviewer-name { font-size: 13px; font-weight: bold; color: #111827; }
+    .review-stars { font-size: 12px; color: #f59e0b; }
+    .review-text { font-size: 13px; color: #374151; line-height: 1.4; margin: 0; }
+
+    /* Full Screen Horizontal Scroll Modal */
     .modal {
       display: none;
       position: fixed;
@@ -213,8 +248,8 @@
     <!-- Play Store Style Info Row -->
     <div class="play-stats">
       <div class="stat-item">
-        <div class="stat-val">4.8 ★</div>
-        <div class="stat-lbl">Verified App</div>
+        <div class="stat-val" id="avgRatingText">4.8 ★</div>
+        <div class="stat-lbl" id="totalReviewsText">Verified App</div>
       </div>
       <div class="stat-divider"></div>
       <div class="stat-item">
@@ -247,6 +282,26 @@
         <div class="thumb-wrap" onclick="openFull(8)"><img src="screenshot9.png" alt="Screenshot 9"></div>
       </div>
     </div>
+
+    <!-- Rate & Review Section -->
+    <div class="rate-box">
+      <div class="preview-title">Rate this app</div>
+      <div class="preview-hint">अपना अनुभव या ऐप की कोई कमी बताएं</div>
+      
+      <div class="stars-row" id="starContainer">
+        <span class="star" data-val="1" onclick="setRating(1)">★</span>
+        <span class="star" data-val="2" onclick="setRating(2)">★</span>
+        <span class="star" data-val="3" onclick="setRating(3)">★</span>
+        <span class="star" data-val="4" onclick="setRating(4)">★</span>
+        <span class="star" data-val="5" onclick="setRating(5)">★</span>
+      </div>
+
+      <input type="text" id="revName" class="review-input" placeholder="आपका नाम (उदा. राहुल कुमार)">
+      <textarea id="revComment" class="review-input" rows="3" placeholder="ऐप कैसा लगा या इसमें क्या सुधार होना चाहिए? यहाँ लिखें..."></textarea>
+      <button class="submit-review-btn" id="subRevBtn" onclick="submitReview()">Submit Review</button>
+
+      <div class="review-list" id="reviewList"></div>
+    </div>
   </div>
 
   <!-- Full Screen Swipeable Lightbox -->
@@ -254,31 +309,3 @@
     <div class="close-btn" onclick="closeFull()">&times;</div>
     <div class="modal-track" id="modalTrack">
       <div class="modal-slide"><div class="modal-frame"><img src="screenshot1.png" alt="Screenshot 1"></div></div>
-      <div class="modal-slide"><div class="modal-frame"><img src="screenshot2.png" alt="Screenshot 2"></div></div>
-      <div class="modal-slide"><div class="modal-frame"><img src="screenshot3.png" alt="Screenshot 3"></div></div>
-      <div class="modal-slide"><div class="modal-frame"><img src="screenshot4.png" alt="Screenshot 4"></div></div>
-      <div class="modal-slide"><div class="modal-frame"><img src="screenshot5.png" alt="Screenshot 5"></div></div>
-      <div class="modal-slide"><div class="modal-frame"><img src="screenshot6.png" alt="Screenshot 6"></div></div>
-      <div class="modal-slide"><div class="modal-frame"><img src="screenshot7.png" alt="Screenshot 7"></div></div>
-      <div class="modal-slide"><div class="modal-frame"><img src="screenshot8.png" alt="Screenshot 8"></div></div>
-      <div class="modal-slide"><div class="modal-frame"><img src="screenshot9.png" alt="Screenshot 9"></div></div>
-    </div>
-  </div>
-
-  <script>
-    const u = "https://github.com";
-    const r = "/thevidyora-ui/vidyora-download/releases/download/v1.1/Vidyora-Release.apk";
-    document.getElementById("dlBtn").href = u + r;
-
-    function openFull(index) {
-      const modal = document.getElementById("imgModal");
-      const track = document.getElementById("modalTrack");
-      modal.style.display = "flex";
-      track.scrollTo({ left: index * window.innerWidth, behavior: "instant" });
-    }
-    function closeFull() {
-      document.getElementById("imgModal").style.display = "none";
-    }
-  </script>
-</body>
-</html>
