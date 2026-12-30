@@ -39,7 +39,6 @@
     }
     h1 { margin: 10px 0 6px; color: #111827; font-size: 28px; }
     p { color: #4b5563; font-size: 15px; line-height: 1.5; margin-bottom: 18px; }
-
     .play-stats {
       display: flex;
       justify-content: space-around;
@@ -62,7 +61,6 @@
       border-radius: 3px;
       line-height: 1.2;
     }
-
     .btn {
       display: block;
       background: #2563eb;
@@ -75,7 +73,6 @@
       cursor: pointer;
     }
     .btn:active { background: #1d4ed8; }
-
     .preview-box {
       text-align: left;
       border-top: 1px solid #e5e7eb;
@@ -112,7 +109,6 @@
       transform-origin: 50% 48%;
       display: block;
     }
-
     .rate-box {
       text-align: left;
       border-top: 1px solid #e5e7eb;
@@ -169,7 +165,6 @@
     .reviewer-name { font-size: 13px; font-weight: bold; color: #111827; }
     .review-stars { font-size: 12px; color: #f59e0b; }
     .review-text { font-size: 13px; color: #374151; line-height: 1.4; margin: 0; }
-
     .modal {
       display: none;
       position: fixed;
@@ -237,12 +232,12 @@
   <div class="card">
     <img src="icon.png" alt="Vidyora Logo" class="app-logo">
     <h1>Vidyora</h1>
-    <div class="tag">Official Android App • v1.1</div>
-    <p>वीडियो, ऑनलाइन कोर्सेज और जॉब्स—सब कुछ एक ही सुरक्षित ऐप में।</p>
+    <div class="tag">Official Android App &bull; v1.1</div>
+    <p>&#2357;&#2368;&#2337;&#2367;&#2351;&#2379;, &#2321;&#2344;&#2354;&#2366;&#2311;&#2344; &#2325;&#2379;&#2352;&#2381;&#2360;&#2375;&#2332; &#2324;&#2352; &#2332;&#2377;&#2348;&#2381;&#2360;&mdash;&#2360;&#2348; &#2325;&#2369;&#2331; &#2319;&#2325; &#2361;&#2368; &#2360;&#2369;&#2352;&#2325;&#2381;&#2359;&#2367;&#2340; &#2320;&#2346; &#2350;&#2375;&#2306;&#2404;</p>
 
     <div class="play-stats">
       <div class="stat-item">
-        <div class="stat-val" id="avgRatingText">4.8 ★</div>
+        <div class="stat-val" id="avgRatingText">4.8 &#9733;</div>
         <div class="stat-lbl" id="totalReviewsText">Verified App</div>
       </div>
       <div class="stat-divider"></div>
@@ -261,22 +256,22 @@
 
     <div class="preview-box">
       <div class="preview-title">App Preview</div>
-      <div class="preview-hint">बड़ा देखने के लिए किसी भी फोटो पर टैप करें</div>
+      <div class="preview-hint">&#2348;&#2337;&#2364;&#2366; &#2342;&#2375;&#2326;&#2344;&#2375; &#2325;&#2375; &#2354;&#2367;&#2319; &#2325;&#2367;&#2360;&#2368; &#2349;&#2368; &#2347;&#2379;&#2335;&#2379; &#2346;&#2352; &#2335;&#2376;&#2346; &#2325;&#2352;&#2375;&#2306;</div>
       <div class="screenshots-scroll" id="thumbList"></div>
     </div>
 
     <div class="rate-box">
       <div class="preview-title">Rate this app</div>
-      <div class="preview-hint">अपना अनुभव या ऐप की कोई कमी बताएं</div>
+      <div class="preview-hint">&#2309;&#2346;&#2344;&#2366; &#2309;&#2344;&#2369;&#2349;&#2357; &#2351;&#2366; &#2320;&#2346; &#2325;&#2368; &#2325;&#2379;&#2312; &#2325;&#2350;&#2368; &#2348;&#2340;&#2366;&#2319;&#2306;</div>
       <div class="stars-row" id="starContainer">
-        <span class="star" data-val="1" onclick="setRating(1)">★</span>
-        <span class="star" data-val="2" onclick="setRating(2)">★</span>
-        <span class="star" data-val="3" onclick="setRating(3)">★</span>
-        <span class="star" data-val="4" onclick="setRating(4)">★</span>
-        <span class="star" data-val="5" onclick="setRating(5)">★</span>
+        <span class="star" data-val="1" onclick="setRating(1)">&#9733;</span>
+        <span class="star" data-val="2" onclick="setRating(2)">&#9733;</span>
+        <span class="star" data-val="3" onclick="setRating(3)">&#9733;</span>
+        <span class="star" data-val="4" onclick="setRating(4)">&#9733;</span>
+        <span class="star" data-val="5" onclick="setRating(5)">&#9733;</span>
       </div>
-      <input type="text" id="revName" class="review-input" placeholder="आपका नाम (उदा. राहुल कुमार)">
-      <textarea id="revComment" class="review-input" rows="3" placeholder="ऐप कैसा लगा या इसमें क्या सुधार होना चाहिए? यहाँ लिखें..."></textarea>
+      <input type="text" id="revName" class="review-input" placeholder="Your Name (e.g. Rahul Kumar)">
+      <textarea id="revComment" class="review-input" rows="3" placeholder="Write your review or feedback here..."></textarea>
       <button class="submit-review-btn" id="subRevBtn" onclick="submitReview()">Submit Review</button>
       <div class="review-list" id="reviewList"></div>
     </div>
@@ -307,24 +302,3 @@
 
     async function startDownload(e) {
       e.preventDefault();
-      const btn = document.getElementById('dlBtn');
-      const oldText = btn.innerText;
-      btn.innerText = 'Checking APK...';
-      const files = ['Vidyora.apk', 'vidyora.apk', 'app-release.apk', 'Vidyora-v1.1.apk', 'Vidyora_v1.1.apk'];
-      for (const f of files) {
-        try {
-          const r = await fetch(f, { method: 'HEAD' });
-          if (r.ok) {
-            btn.innerText = oldText;
-            window.location.href = f;
-            return;
-          }
-        } catch (err) {}
-      }
-      btn.innerText = oldText;
-      alert('GitHub पर APK फ़ाइल नहीं मिली! कृपया पहले अपनी रिपॉजिटरी में Vidyora.apk अपलोड करें।');
-    }
-
-    let selectedRating = 0;
-    function setRating(val) {
-      selectedRating = val;
