@@ -1,304 +1,100 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="google-site-verification" content="QTaVGs4fto6iD31cLQ15fG88haQ2Ab2itqdrObbp5Co" />
-  <title>Vidyora - Videos, Courses & Jobs App</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      font-family: system-ui, -apple-system, sans-serif;
-      text-align: center;
-      background: #ffffff;
-      margin: 0;
-      padding: 0;
-    }
-    .card {
-      width: 100%;
-      max-width: 480px;
-      margin: 0 auto;
-      background: #ffffff;
-      padding: 28px 18px 40px;
-    }
-    .app-logo {
-      width: 96px;
-      height: 96px;
-      border-radius: 20px;
-      margin-bottom: 14px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-    }
-    .tag {
-      display: inline-block;
-      background: #e0f2fe;
-      color: #0369a1;
-      font-size: 12px;
-      font-weight: bold;
-      padding: 4px 12px;
-      border-radius: 20px;
-    }
-    h1 { margin: 10px 0 6px; color: #111827; font-size: 28px; }
-    p { color: #4b5563; font-size: 15px; line-height: 1.5; margin-bottom: 18px; }
-    .play-stats {
-      display: flex;
-      justify-content: space-around;
-      align-items: center;
-      margin: 0 auto 22px;
-      padding: 10px 0;
-      border-top: 1px solid #f3f4f6;
-      border-bottom: 1px solid #f3f4f6;
-    }
-    .stat-item { flex: 1; text-align: center; }
-    .stat-divider { width: 1px; height: 26px; background: #e5e7eb; }
-    .stat-val { font-size: 15px; font-weight: bold; color: #111827; }
-    .stat-lbl { font-size: 11px; color: #6b7280; margin-top: 2px; }
-    .age-badge {
-      display: inline-block;
-      border: 1.5px solid #111827;
-      font-size: 11px;
-      font-weight: bold;
-      padding: 1px 5px;
-      border-radius: 3px;
-      line-height: 1.2;
-    }
-    .btn {
-      display: block;
-      background: #2563eb;
-      color: #ffffff;
-      text-decoration: none;
-      font-weight: bold;
-      padding: 15px 24px;
-      border-radius: 14px;
-      font-size: 16px;
-      cursor: pointer;
-    }
-    .btn:active { background: #1d4ed8; }
-    .preview-box {
-      text-align: left;
-      border-top: 1px solid #e5e7eb;
-      padding-top: 20px;
-      margin-top: 24px;
-    }
-    .preview-title { font-size: 16px; font-weight: bold; color: #111827; margin-bottom: 4px; }
-    .preview-hint { font-size: 12px; color: #6b7280; margin-bottom: 14px; }
-    .screenshots-scroll {
-      display: flex;
-      gap: 12px;
-      overflow-x: auto;
-      padding-bottom: 10px;
-      scroll-snap-type: x mandatory;
-      -webkit-overflow-scrolling: touch;
-    }
-    .thumb-wrap {
-      width: 165px;
-      height: 310px;
-      border-radius: 14px;
-      border: 1px solid #e5e7eb;
-      flex-shrink: 0;
-      scroll-snap-align: start;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-      overflow: hidden;
-      cursor: pointer;
-    }
-    .thumb-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: 50% 48%;
-      transform: scale(1.19);
-      transform-origin: 50% 48%;
-      display: block;
-    }
-    .rate-box {
-      text-align: left;
-      border-top: 1px solid #e5e7eb;
-      padding-top: 20px;
-      margin-top: 24px;
-    }
-    .stars-row {
-      display: flex;
-      justify-content: space-between;
-      max-width: 260px;
-      margin: 12px 0 14px;
-      font-size: 32px;
-      cursor: pointer;
-      user-select: none;
-    }
-    .star { color: #d1d5db; transition: color 0.15s; }
-    .star.active { color: #f59e0b; }
-    .review-input {
-      width: 100%;
-      padding: 11px 12px;
-      border: 1px solid #d1d5db;
-      border-radius: 10px;
-      font-size: 14px;
-      font-family: inherit;
-      margin-bottom: 10px;
-      outline: none;
-    }
-    .review-input:focus { border-color: #2563eb; }
-    .submit-review-btn {
-      width: 100%;
-      background: #059669;
-      color: #ffffff;
-      border: none;
-      padding: 13px;
-      border-radius: 12px;
-      font-size: 15px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-    .review-list { margin-top: 18px; }
-    .review-item {
-      background: #f9fafb;
-      border: 1px solid #f3f4f6;
-      border-radius: 12px;
-      padding: 12px;
-      margin-bottom: 10px;
-    }
-    .review-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 4px;
-    }
-    .reviewer-name { font-size: 13px; font-weight: bold; color: #111827; }
-    .review-stars { font-size: 12px; color: #f59e0b; }
-    .review-text { font-size: 13px; color: #374151; line-height: 1.4; margin: 0; }
-    .modal {
-      display: none;
-      position: fixed;
-      z-index: 9999;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.95);
-      align-items: center;
-    }
-    .modal-track {
-      display: flex;
-      width: 100%;
-      height: 100%;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      -webkit-overflow-scrolling: touch;
-      align-items: center;
-    }
-    .modal-slide {
-      flex: 0 0 100%;
-      width: 100%;
-      height: 100%;
-      scroll-snap-align: center;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 16px;
-    }
-    .modal-frame {
-      width: 100%;
-      max-width: 380px;
-      height: 82vh;
-      border-radius: 18px;
-      overflow: hidden;
-      background: #141414;
-      box-shadow: 0 10px 35px rgba(0,0,0,0.7);
-    }
-    .modal-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: 50% 48%;
-      transform: scale(1.19);
-      transform-origin: 50% 48%;
-      display: block;
-    }
-    .close-btn {
-      position: fixed;
-      top: 16px;
-      right: 18px;
-      color: #ffffff;
-      font-size: 28px;
-      font-weight: bold;
-      background: rgba(255,255,255,0.2);
-      width: 40px;
-      height: 40px;
-      line-height: 38px;
-      border-radius: 50%;
-      text-align: center;
-      cursor: pointer;
-      z-index: 10000;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-site-verification" content="QTaVGs4fto6iD31cLQ15fG88haQ2Ab2itqdrObbp5Co">
+<title>Vidyora - Videos, Courses & Jobs App</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:system-ui,sans-serif;text-align:center;background:#fff;color:#111827;margin:0}
+.card{max-width:480px;margin:0 auto;padding:28px 18px 40px}
+.logo{width:96px;height:96px;border-radius:20px;box-shadow:0 4px 12px rgba(0,0,0,.1)}
+h1{margin:10px 0 6px;font-size:28px}
+.tag{display:inline-block;background:#e0f2fe;color:#0369a1;font-size:12px;font-weight:bold;padding:4px 12px;border-radius:20px}
+p{color:#4b5563;font-size:15px;line-height:1.5}
+.stats{display:flex;justify-content:space-around;border-block:1px solid #e5e7eb;padding:10px 0;margin-bottom:22px;font-weight:bold}
+.stats small{display:block;font-weight:normal;color:#6b7280}
+.btn{display:block;width:100%;background:#2563eb;color:#fff;border:0;text-decoration:none;font-weight:bold;font-size:16px;padding:15px;border-radius:14px}
+section{text-align:left;border-top:1px solid #e5e7eb;margin-top:24px;padding-top:4px}
+.shots{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+.thumb{flex:0 0 165px;height:310px;border-radius:14px;overflow:hidden;border:1px solid #e5e7eb;padding:0;background:none;scroll-snap-align:start}
+.thumb img,.frame img{width:100%;height:100%;object-fit:cover;object-position:50% 48%;transform:scale(1.19);display:block}
+input,textarea,select{width:100%;padding:11px;border:1px solid #d1d5db;border-radius:10px;font:inherit;margin-bottom:10px}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.95);z-index:10}
+.track{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory}
+.slide{flex:0 0 100%;display:flex;align-items:center;justify-content:center;padding:16px}
+.frame{width:100%;max-width:380px;height:82vh;border-radius:18px;overflow:hidden}
+.close{position:fixed;top:16px;right:18px;width:44px;height:44px;border:0;border-radius:50%;background:#444;color:#fff;font-size:28px}
+footer{margin-top:28px;font-size:13px;color:#4b5563;line-height:1.8}
+.stats>div{flex:1}
+.stats>div+div{border-left:1px solid #e5e7eb}
+.age{display:inline-block;border:1.5px solid #111827;border-radius:3px;padding:0 5px;font-size:12px}
+</style>
 </head>
 <body>
-  <div class="card">
-    <img src="icon.png" alt="Vidyora Logo" class="app-logo">
-    <h1>Vidyora</h1>
-    <div class="tag">Official Android App &bull; v1.1</div>
-    <p>&#2357;&#2368;&#2337;&#2367;&#2351;&#2379;, &#2321;&#2344;&#2354;&#2366;&#2311;&#2344; &#2325;&#2379;&#2352;&#2381;&#2360;&#2375;&#2332; &#2324;&#2352; &#2332;&#2377;&#2348;&#2381;&#2360;&mdash;&#2360;&#2348; &#2325;&#2369;&#2331; &#2319;&#2325; &#2361;&#2368; &#2360;&#2369;&#2352;&#2325;&#2381;&#2359;&#2367;&#2340; &#2320;&#2346; &#2350;&#2375;&#2306;&#2404;</p>
-
-    <div class="play-stats">
-      <div class="stat-item">
-        <div class="stat-val" id="avgRatingText">4.8 &#9733;</div>
-        <div class="stat-lbl" id="totalReviewsText">Verified App</div>
-      </div>
-      <div class="stat-divider"></div>
-      <div class="stat-item">
-        <div class="stat-val">3.8 MB</div>
-        <div class="stat-lbl">Download Size</div>
-      </div>
-      <div class="stat-divider"></div>
-      <div class="stat-item">
-        <div class="stat-val"><span class="age-badge">3+</span></div>
-        <div class="stat-lbl">Rated for 3+</div>
-      </div>
-    </div>
-
-    <a class="btn" id="dlBtn" href="Vidyora.apk" onclick="startDownload(event)">Download App (3.8 MB)</a>
-
-    <div class="preview-box">
-      <div class="preview-title">App Preview</div>
-      <div class="preview-hint">&#2348;&#2337;&#2364;&#2366; &#2342;&#2375;&#2326;&#2344;&#2375; &#2325;&#2375; &#2354;&#2367;&#2319; &#2325;&#2367;&#2360;&#2368; &#2349;&#2368; &#2347;&#2379;&#2335;&#2379; &#2346;&#2352; &#2335;&#2376;&#2346; &#2325;&#2352;&#2375;&#2306;</div>
-      <div class="screenshots-scroll" id="thumbList"></div>
-    </div>
-
-    <div class="rate-box">
-      <div class="preview-title">Rate this app</div>
-      <div class="preview-hint">&#2309;&#2346;&#2344;&#2366; &#2309;&#2344;&#2369;&#2349;&#2357; &#2351;&#2366; &#2320;&#2346; &#2325;&#2368; &#2325;&#2379;&#2312; &#2325;&#2350;&#2368; &#2348;&#2340;&#2366;&#2319;&#2306;</div>
-      <div class="stars-row" id="starContainer">
-        <span class="star" data-val="1" onclick="setRating(1)">&#9733;</span>
-        <span class="star" data-val="2" onclick="setRating(2)">&#9733;</span>
-        <span class="star" data-val="3" onclick="setRating(3)">&#9733;</span>
-        <span class="star" data-val="4" onclick="setRating(4)">&#9733;</span>
-        <span class="star" data-val="5" onclick="setRating(5)">&#9733;</span>
-      </div>
-      <input type="text" id="revName" class="review-input" placeholder="Your Name (e.g. Rahul Kumar)">
-      <textarea id="revComment" class="review-input" rows="3" placeholder="Write your review or feedback here..."></textarea>
-      <button class="submit-review-btn" id="subRevBtn" onclick="submitReview()">Submit Review</button>
-      <div class="review-list" id="reviewList"></div>
-    </div>
+<div class="card">
+  <img src="icon.png" alt="Vidyora Logo" class="logo">
+  <h1>Vidyora</h1>
+  <div class="tag">Official Android App • v1.1</div>
+  <p>वीडियो, ऑनलाइन कोर्सेज और जॉब्स—सब कुछ एक ही सुरक्षित ऐप में।</p>
+  <div class="stats">
+    <div>v1.1<small>Version</small></div>
+    <div>3.8 MB<small>Download Size</small></div>
+    <div><span class="age">3+</span><small>Rated for 3+</small></div>
   </div>
+  <a class="btn" href="Vidyora.apk" download="Vidyora.apk">Download App (3.8 MB)</a>
 
-  <div class="modal" id="imgModal">
-    <div class="close-btn" onclick="closeFull()">&times;</div>
-    <div class="modal-track" id="modalTrack"></div>
-  </div>
+  <section>
+    <h3>App Preview</h3>
+    <p>बड़ा देखने के लिए किसी भी फोटो पर टैप करें</p>
+    <div class="shots" id="shots"></div>
+  </section>
 
-  <script>
-    const thumbList = document.getElementById('thumbList');
-    const modalTrack = document.getElementById('modalTrack');
-    for (let i = 1; i <= 9; i++) {
-      thumbList.innerHTML += '<div class="thumb-wrap" onclick="openFull(' + (i - 1) + ')"><img src="screenshot' + i + '.png" alt="Screenshot ' + i + '"></div>';
-      modalTrack.innerHTML += '<div class="modal-slide"><div class="modal-frame"><img src="screenshot' + i + '.png" alt="Screenshot ' + i + '"></div></div>';
-    }
+  <section>
+    <h3>अपनी राय भेजें</h3>
+    <select id="stars"><option>5 ★</option><option>4 ★</option><option>3 ★</option><option>2 ★</option><option>1 ★</option></select>
+    <textarea id="comment" rows="3" placeholder="ऐप कैसा लगा? यहाँ लिखें..."></textarea>
+    <button class="btn" type="button" id="send">Email से भेजें</button>
+  </section>
 
-    function openFull(index) {
-      const modal = document.getElementById('imgModal');
-      modal.style.display = 'flex';
-      modalTrack.scrollTo({ left: index * window.innerWidth, behavior: 'instant' });
-    }
+  <footer>
+    Contact: <a href="mailto:vidyorasupport@gmail.com">vidyorasupport@gmail.com</a>
+  </footer>
+</div>
 
-    function closeFull() {
-      document.getElementById('imgModal').style.display = 'none';
-    }
+<div class="modal" id="modal">
+  <div class="track" id="track"></div>
+  <button class="close" type="button" id="close" aria-label="बंद करें">&times;</button>
+</div>
 
-    async function startDownload(e) {
-      e.preventDefault();
+<script>
+var shots = document.getElementById('shots');
+var track = document.getElementById('track');
+var modal = document.getElementById('modal');
+
+for (let i = 1; i <= 9; i++) {
+  var img = '<img src="screenshot' + i + '.png" alt="Screenshot ' + i + '">';
+  var b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'thumb';
+  b.innerHTML = img;
+  b.onclick = function () {
+    modal.style.display = 'block';
+    track.scrollLeft = (i - 1) * track.clientWidth;
+  };
+  shots.appendChild(b);
+  track.insertAdjacentHTML('beforeend', '<div class="slide"><div class="frame">' + img + '</div></div>');
+}
+
+document.getElementById('close').onclick = function () {
+  modal.style.display = 'none';
+};
+
+document.getElementById('send').onclick = function () {
+  var text = document.getElementById('stars').value + '\n' + document.getElementById('comment').value;
+  location.href = 'mailto:vidyorasupport@gmail.com?subject=Vidyora%20Review&body=' + encodeURIComponent(text);
+};
+</script>
+</body>
+</html>
