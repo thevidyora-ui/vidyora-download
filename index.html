@@ -106,7 +106,7 @@
       position: relative; display: flex; justify-content: center;
       flex: 0 0 clamp(180px, 25vw, 224px); height: clamp(330px, 47vw, 405px);
       margin: 0; overflow: hidden; padding: 0; border-radius: 20px;
-      border: 1px solid #e4e2ef; background: #efedf7; scroll-snap-align: start;
+      border: 1px solid #252525; background: #191919; scroll-snap-align: start;
       cursor: zoom-in; box-shadow: 0 10px 24px rgba(37, 31, 76, .09);
     }
     .shot-image-wrap {
@@ -114,6 +114,11 @@
       width: 100%; height: 100%; background: #191919;
     }
     .shot-image-wrap img { width: 100%; height: 100%; display: block; object-fit: contain; }
+    /* Screenshots 2–9: crop only the empty lower-right corner containing the Gemini sparkle. */
+    .shot > img {
+      width: 100%; height: 100%; display: block; object-fit: contain; background: #191919;
+      clip-path: polygon(0 0, 100% 0, 100% 73%, 82% 73%, 82% 84%, 100% 84%, 100% 100%, 0 100%);
+    }
     .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
     .feature {
       padding: 22px; border: 1px solid var(--line); border-radius: 18px;
@@ -157,7 +162,11 @@
     .viewer.open { display: flex; }
     .viewer-image-wrap {
       position: relative; flex: 0 1 auto; width: min(92vw, 430px);
-      aspect-ratio: 451 / 1024; max-height: 84vh;
+      aspect-ratio: 451 / 1024; max-height: 84vh; background: #191919; border-radius: 13px; overflow: hidden;
+    }
+    /* Large preview: crop the same lower-right empty corner on screenshots 2–9. */
+    .viewer-image-wrap.gemini-corner-crop img {
+      clip-path: polygon(0 0, 100% 0, 100% 73%, 88% 73%, 88% 84%, 100% 84%, 100% 100%, 0 100%);
     }
     .viewer-image-wrap.is-cropped { aspect-ratio: 448 / 698; }
     .viewer-image-wrap img {
@@ -338,7 +347,9 @@
       function showShot(index) {
         current = (index + files.length) % files.length;
         viewerImage.src = files[current];
-        document.getElementById('viewerImageWrap').classList.toggle('is-cropped', current === 0);
+        const imageWrap = document.getElementById('viewerImageWrap');
+        imageWrap.classList.toggle('is-cropped', current === 0);
+        imageWrap.classList.toggle('gemini-corner-crop', current !== 0);
         viewerCount.textContent = `${current + 1} / ${files.length}`;
       }
       function openViewer(index) {
